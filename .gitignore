@@ -1,0 +1,24 @@
+# Build outputs: "make" rebuilds all of these
+
+# The detector library (libyahmd.so is the name of old builds)
+librhemd.so
+libyahmd.so
+
+# Programs built from targets/*.c. hello_packed and rhemd1 have no source,
+# so they are kept.
+targets/*
+!targets/*.c
+!targets/hello_packed
+!targets/rhemd1
+
+# The regression suite's programs and benchmark runs
+tests/bin/
+
+# Legacy memgrind build outputs
+memgrind/*.o
+memgrind/*.a
+memgrind/a.out
+memgrind/tags
+
+# Reports written by each run (see "make clean-logs")
+memgrind*.log
