@@ -1,5 +1,9 @@
+#***************************************************************************
 # RHEMD - Runtime Heap Memory Error Detection
+#
+# Builds librhemd.so and the test programs in targets/.
 # Run "make help" for the list of commands.
+#***************************************************************************
 
 CC          = gcc
 # -g for line numbers, -O0 to keep them accurate, -fno-builtin so libc calls can be hooked
