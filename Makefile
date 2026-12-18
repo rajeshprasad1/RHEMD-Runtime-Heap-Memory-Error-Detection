@@ -34,7 +34,6 @@ run: librhemd.so $(TARGET)
 	@test -n "$(TARGET)" || { echo "usage: make run TARGET=targets/<name>"; exit 2; }
 	$(FRIDA) -f $(abspath $(TARGET)) -l scripts/hook.js --runtime=v8 -q -t 60
 
-# hello_packed and rhemd1 have no source, so they are not removed
 clean:
 	rm -f librhemd.so $(TARGET_BIN)
 

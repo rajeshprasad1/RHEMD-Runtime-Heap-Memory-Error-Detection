@@ -67,7 +67,7 @@ memgrind to the program while it runs, so the source stays as it is.
 ### Build
 
 ```bash
-git clone <repository-url> rhemd
+git clone https://github.com/rajeshprasad1/RHEMD-Runtime-Heap-Memory-Error-Detection.git rhemd
 cd rhemd
 make            # builds librhemd.so and every program in targets/
 ```
@@ -208,6 +208,13 @@ The main ideas:
 ├── targets/             # small, deliberately buggy C programs to try RHEMD on
 └── Makefile
 ```
+
+The programs in `targets/` imitate common attack patterns, such as heap
+overflows, use after free and shellcode droppers, to give RHEMD something to
+find. They are harmless: their "shellcode" is a few NOP instructions and a
+return, and none of them touch the network or change files. The one that
+calls `system()`, `vuln_uaf.c`, runs `echo` under RHEMD; without RHEMD its
+use-after-free bug makes it start an ordinary shell instead.
 
 | Layer | Knows about | Does not know about |
 |---|---|---|
